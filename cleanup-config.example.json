@@ -1,0 +1,9 @@
+{
+    "RetentionDays": 14,
+    "FileTypes": ["*.log", "*.txt", "*.csv", "*.etl"],
+    "Paths": [
+        { "Path": "C:\\inetpub\\logs\\LogFiles", "Recurse": true },
+        { "Path": "C:\\Windows\\Temp", "Recurse": true },
+        { "Path": "C:\\app\\logs", "Recurse": false }
+    ]
+}
