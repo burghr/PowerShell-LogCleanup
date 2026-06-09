@@ -10,7 +10,7 @@ Built to run as a scheduled task to prevent log directories from filling up disk
 # Delete log files older than 14 days
 .\Invoke-LogCleanup.ps1 -Paths "C:\inetpub\logs","C:\app\logs" -RetentionDays 14
 
-# Dry run -- see what would be deleted without removing anything
+# Dry run - see what would be deleted without removing anything
 .\Invoke-LogCleanup.ps1 -Paths "C:\inetpub\logs" -RetentionDays 30 -WhatIf
 
 # Use a JSON config file
@@ -21,11 +21,11 @@ Built to run as a scheduled task to prevent log directories from filling up disk
 
 | Parameter | Description | Default |
 |---|---|---|
-| `-Paths` | Directories to clean. Append `:norecurse` to disable recursive scan for a path | -- |
+| `-Paths` | Directories to clean. Append `:norecurse` to disable recursive scan for a path | - |
 | `-RetentionDays` | Files older than this many days are deleted | 30 |
 | `-FileTypes` | File extensions to target | `*.log, *.txt, *.csv, *.etl` |
-| `-ConfigPath` | Path to a JSON config file (overrides other params) | -- |
-| `-WhatIf` | Preview mode -- no files are deleted | -- |
+| `-ConfigPath` | Path to a JSON config file (overrides other params) | - |
+| `-WhatIf` | Preview mode - no files are deleted | - |
 
 ## Config File Format
 
@@ -70,7 +70,7 @@ Register-ScheduledTask -TaskName "Log Cleanup" -Action $action -Trigger $trigger
 
 ## Use Cases
 
-- **IIS log rotation** -- clean up W3C log files on web servers
-- **Application log maintenance** -- keep app log directories under control
-- **Exchange log cleanup** -- remove old transport and diagnostic logs
-- **General disk hygiene** -- schedule across any server fleet via Group Policy
+- **IIS log rotation** - clean up W3C log files on web servers
+- **Application log maintenance** - keep app log directories under control
+- **Exchange log cleanup** - remove old transport and diagnostic logs
+- **General disk hygiene** - schedule across any server fleet via Group Policy
